@@ -66,5 +66,65 @@ SELECT name,count(job_work_from_home)as TOTAL_REMOTE_JOB FROM company_dim c JOIN
 SELECT job_work_from_home,ROUND(AVG(salary_year_avg),2) FROM job_postings_fact GROUP BY job_work_from_home;
 
 --Find job titles whose yearly salary is higher than the overall average yearly salary
-SELECT job_title_short,salary_year_avg FROM job_postings_fact WHERE salary_year_avg>(SELECT AVG(salary_year_avg) FROM job_postings_fact);
+SELECT job_title_short,salary_year_avg FROM job_postings_fact WHERE salary_year_avg>(SELECT AVG(salary_year_avg) FROM job_postings_fact) LIMIT 10;
+
+/*
+Quick insight
+The dataset contains 9,924 job postings across 10 job categories. Machine Learning Engineers have the highest average annual salary at approximately $176,655, followed by Cloud Engineers at $174,737 and Software Engineers at $170,476.
+
+Data Analyst roles have an average annual salary of approximately $152,288, while Senior Data Analyst roles average $153,081. This suggests that the salary difference between regular and senior Data Analyst roles is relatively small in this dataset.
+Key findings
+Job role	Average annual salary
+Machine Learning Engineer	$176,655
+Cloud Engineer	$174,737
+Software Engineer	$170,476
+Data Scientist	$169,297
+Data Analyst	$152,288
+Business Analyst	$147,786
+
+[
+  {
+    "job_title_short": "Senior Data Engineer",
+    "salary_year_avg": "233520.0"
+  },
+  {
+    "job_title_short": "Senior Data Engineer",
+    "salary_year_avg": "213500.0"
+  },
+  {
+    "job_title_short": "Software Engineer",
+    "salary_year_avg": "150000.0"
+  },
+  {
+    "job_title_short": "Data Scientist",
+    "salary_year_avg": "137500.0"
+  },
+  {
+    "job_title_short": "Senior Data Engineer",
+    "salary_year_avg": "147500.0"
+  },
+  {
+    "job_title_short": "Data Engineer",
+    "salary_year_avg": "135000.0"
+  },
+  {
+    "job_title_short": "Data Engineer",
+    "salary_year_avg": "125000.0"
+  },
+  {
+    "job_title_short": "Data Engineer",
+    "salary_year_avg": "156500.0"
+  },
+  {
+    "job_title_short": "Senior Data Engineer",
+    "salary_year_avg": "160000.0"
+  },
+  {
+    "job_title_short": "Data Engineer",
+    "salary_year_avg": "147500.0"
+  }
+
+]
+*/
+
 
